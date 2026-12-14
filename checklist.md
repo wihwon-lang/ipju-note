@@ -9,11 +9,11 @@
 - [x] `npm run build` 통과
 
 ## 2단계 배포 (사용자 몫 포함)
-- [ ] GitHub 저장소 wihwon-lang/ipju-note 만들기 (사용자)
-- [ ] push 후 Settings → Pages → Source를 GitHub Actions로 (사용자)
-- [ ] 가비아 DNS: aptvisit.kr 본 주소 A 4줄 + www CNAME (사용자)
-- [ ] Pages Custom domain에 aptvisit.kr 입력, HTTPS 강제 (사용자)
-- [ ] 서치 콘솔 사이트맵 제출 (도메인 속성은 11/13 확인 완료)
+- [x] GitHub 저장소 wihwon-lang/ipju-note 만들기 (사용자)
+- [x] push 후 Settings → Pages → Source를 GitHub Actions로 (사용자)
+- [x] 가비아 DNS: aptvisit.kr 본 주소 A 4줄 + www CNAME (사용자)
+- [x] Pages Custom domain에 aptvisit.kr 입력, HTTPS 강제 (사용자)
+- [x] 서치 콘솔 사이트맵 제출 (도메인 속성은 11/13 확인 완료)
 
 ## 3단계 글 20개 (승인용)
 - [x] 20개 작성 완료 (12/14), 공식 링크·내부 링크·굵은 글씨 점검
