@@ -1,0 +1,91 @@
+---
+// 첫 화면: 사이트 소개, 입주 단계 안내, 최신 글 목록
+import { url } from '../lib/url';
+import PostList from '../components/PostList.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedPosts } from '../lib/posts';
+
+const posts = (await getPublishedPosts()).slice(0, 12);
+
+const STAGES = [
+	{ name: '입주 준비', text: '입주 순서, 입주지정기간, 3개월 전부터 할 일' },
+	{ name: '사전점검', text: '준비물, 공간별 체크리스트, 하자보수' },
+	{ name: '돈 준비', text: '중도금 이자, 잔금대출, 취득세, 등기, 선수관리비' },
+	{ name: '입주·이사', text: '입주청소, 이사, 전입신고, 입주민 등록' },
+	{ name: '입주 후', text: '관리비 납부, 등기권리증 보관' },
+];
+---
+
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="intro">
+		<h1>{SITE_TITLE}</h1>
+		<p>{SITE_DESCRIPTION}</p>
+	</section>
+
+	<section class="stages">
+		<h2>입주 단계별로 보기</h2>
+		<ol>
+			{
+				STAGES.map((s) => (
+					<li>
+						<strong>{s.name}</strong>
+						<span>{s.text}</span>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section>
+		<h2>최신 글</h2>
+		<PostList posts={posts} />
+		<p class="more"><a href={url('/blog')}>전체 글 보기 →</a></p>
+	</section>
+</BaseLayout>
+
+<style>
+	.intro h1 {
+		margin-bottom: 0.3em;
+	}
+	.intro p {
+		color: rgb(var(--gray));
+	}
+	.stages {
+		margin: 2em 0 1.5em;
+	}
+	.stages h2 {
+		font-size: 1.3em;
+		margin-bottom: 0.6em;
+	}
+	.stages ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+		gap: 0.7em;
+		counter-reset: stage;
+	}
+	.stages li {
+		counter-increment: stage;
+		padding: 0.9em 1em;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 10px;
+		display: flex;
+		flex-direction: column;
+	}
+	.stages strong::before {
+		content: counter(stage) '. ';
+		color: var(--accent);
+	}
+	.stages span {
+		font-size: 0.82em;
+		color: rgb(var(--gray));
+		line-height: 1.6;
+	}
+	.more {
+		margin-top: 1.5em;
+		text-align: right;
+	}
+</style>
